@@ -3,7 +3,13 @@
 // A small program that composes the entry's one line from a cat profile --
 // name, look, nightly ritual, signature crime, punchline -- and prints it.
 // The bounty caps the line at 200 characters, so the program refuses to
-// print a line that breaks the cap.
+// print a line that breaks the cap. The judge compares entries by the
+// entry.txt file, so the program also writes the line to
+// $MAKEFUN_OUTPUT_DIR/entry.txt (which stands in for /output outside the
+// grader, and defaults to /output).
+
+const fs = require("node:fs");
+const path = require("node:path");
 
 const CAT = {
   name: "Nori",
@@ -32,6 +38,9 @@ function main() {
     throw new Error(`line is ${line.length} chars, over the ${MAX_CHARS} cap`);
   }
   console.log(line);
+  const outDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
+  fs.mkdirSync(outDir, { recursive: true });
+  fs.writeFileSync(path.join(outDir, "entry.txt"), line + "\n", "utf8");
 }
 
 main();
